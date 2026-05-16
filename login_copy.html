@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+body { background:#f8f9fa; }
+</style>
+</head>
+
+<body>
+
+<div class="container my-5">
+    <div class="card">
+        <div class="card-header bg-info text-white">Customer Login</div>
+        <div class="card-body">
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="mobile">
+                    <div class="input-group-append">
+                        <button class="btn btn-success" onclick="sendOTP()">Send OTP</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Enter OTP</label>
+                <input type="text" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Captcha</label>
+                <input type="text" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <button class="btn btn-warning btn-block" onclick="getLocation()">Capture Location</button>
+                <small id="locationText" class="text-muted"></small>
+            </div>
+
+            <button class="btn btn-info btn-block" onclick="goNext()">Login & Continue</button>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function sendOTP() {
+    alert("OTP sent (demo)");
+}
+
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById("locationText").innerHTML =
+                "Lat: " + position.coords.latitude +
+                ", Lng: " + position.coords.longitude;
+        });
+    }
+}
+
+function goNext() {
+    // Normally validate login here
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
